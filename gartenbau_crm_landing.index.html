@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gartenbau CRM – Nie wieder einen Stammkunden vergessen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a2e1a;
+    --green-mid: #2d5a27;
+    --green-fresh: #4a8c3f;
+    --green-light: #7dbf6e;
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d4;
+    --soil: #6b4c2a;
+    --gold: #c9a84c;
+    --text-dark: #1a2e1a;
+    --text-mid: #3d5c3a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(74,140,63,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(45,90,39,0.4) 0%, transparent 50%);
+  }
+
+  /* organic leaf shapes */
+  .hero-bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .leaf-1, .leaf-2, .leaf-3 {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.06;
+  }
+  .leaf-1 {
+    width: 600px; height: 600px;
+    background: var(--green-fresh);
+    top: -150px; right: -100px;
+    transform: rotate(30deg);
+    animation: sway 8s ease-in-out infinite;
+  }
+  .leaf-2 {
+    width: 400px; height: 400px;
+    background: var(--green-light);
+    bottom: -100px; left: 30%;
+    transform: rotate(-45deg);
+    animation: sway 11s ease-in-out infinite reverse;
+  }
+  .leaf-3 {
+    width: 300px; height: 300px;
+    background: var(--gold);
+    top: 40%; left: -80px;
+    transform: rotate(60deg);
+    animation: sway 9s ease-in-out infinite 2s;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(30deg) scale(1); }
+    50% { transform: rotate(35deg) scale(1.05); }
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(74,140,63,0.2);
+    border: 1px solid rgba(74,140,63,0.4);
+    color: var(--green-light);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 32px;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--green-light);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--green-fresh);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover {
+    background: var(--green-mid);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    padding: 16px 32px;
+    border-radius: 4px;
+    border: 1px solid rgba(245,240,232,0.25);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(245,240,232,0.6);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 80px 80px 40px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  /* Mock CRM card */
+  .crm-mock {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 28px;
+    width: 100%;
+    max-width: 420px;
+    backdrop-filter: blur(10px);
+  }
+
+  .mock-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .mock-icon {
+    width: 32px; height: 32px;
+    background: var(--green-fresh);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .mock-title {
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .mock-subtitle {
+    color: rgba(245,240,232,0.4);
+    font-size: 0.75rem;
+  }
+
+  .mock-today {
+    background: rgba(74,140,63,0.15);
+    border: 1px solid rgba(74,140,63,0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .mock-today-label {
+    color: var(--green-light);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .mock-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .mock-row:last-child { border-bottom: none; }
+
+  .mock-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .mock-name {
+    color: var(--cream);
+    font-size: 0.82rem;
+    flex: 1;
+  }
+
+  .mock-tag {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .tag-spring { background: rgba(74,140,63,0.25); color: var(--green-light); }
+  .tag-urgent { background: rgba(201,168,76,0.2); color: var(--gold); }
+  .tag-winter { background: rgba(100,140,200,0.2); color: #90b4e8; }
+
+  .mock-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .mock-stat {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .mock-stat-num {
+    color: var(--cream);
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    display: block;
+  }
+
+  .mock-stat-label {
+    color: rgba(245,240,232,0.4);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* PROBLEM SECTION */
+  .problem {
+    background: var(--cream-dark);
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--green-fresh);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  h2 em { font-style: italic; color: var(--green-mid); }
+
+  .problem-text {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .problem-text strong {
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+
+  .loss-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .loss-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+    box-shadow: 0 2px 12px rgba(26,46,26,0.06);
+  }
+  .loss-card:hover {
+    border-left-color: var(--green-fresh);
+    transform: translateX(4px);
+  }
+
+  .loss-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+  .loss-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .loss-desc {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* FEATURES */
+  .features {
+    background: var(--green-deep);
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .features::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,140,63,0.12) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .features-header h2 { color: var(--cream); }
+  .features-header .section-label { color: var(--green-light); }
+
+  .features-header p {
+    color: rgba(245,240,232,0.55);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .feature-card:hover {
+    background: rgba(74,140,63,0.12);
+    border-color: rgba(74,140,63,0.3);
+    transform: translateY(-4px);
+  }
+
+  .feature-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(74,140,63,0.3);
+    line-height: 1;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .feature-title {
+    color: var(--cream);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .feature-desc {
+    color: rgba(245,240,232,0.5);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .feature-highlight {
+    display: inline-block;
+    background: rgba(74,140,63,0.2);
+    color: var(--green-light);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+
+  /* PRICING */
+  .pricing {
+    padding: 100px 80px;
+    background: var(--cream);
+  }
+
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .price-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px 32px;
+    box-shadow: 0 4px 24px rgba(26,46,26,0.08);
+    border: 1px solid transparent;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .price-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(26,46,26,0.14);
+  }
+
+  .price-card.featured {
+    background: var(--green-deep);
+    border-color: var(--green-fresh);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--green-fresh);
+    color: #fff;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .price-name {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--green-fresh);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .price-card.featured .price-name { color: var(--green-light); }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .price-card.featured .price-amount { color: var(--cream); }
+
+  .price-period {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+  .price-card.featured .price-period { color: rgba(245,240,232,0.5); }
+
+  .price-features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .price-features li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    margin-bottom: 10px;
+    line-height: 1.4;
+    font-weight: 300;
+  }
+  .price-card.featured .price-features li { color: rgba(245,240,232,0.7); }
+
+  .check {
+    color: var(--green-fresh);
+    flex-shrink: 0;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .price-card.featured .check { color: var(--green-light); }
+
+  .btn-price {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-price-outline {
+    border: 1.5px solid var(--green-fresh);
+    color: var(--green-fresh);
+    background: transparent;
+  }
+  .btn-price-outline:hover { background: var(--green-fresh); color: #fff; }
+
+  .btn-price-solid {
+    background: var(--green-fresh);
+    color: #fff;
+  }
+  .btn-price-solid:hover { background: var(--green-mid); }
+
+  .btn-price-dark {
+    background: rgba(255,255,255,0.08);
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .btn-price-dark:hover { background: rgba(255,255,255,0.15); }
+
+  /* TESTIMONIAL / QUOTE */
+  .quote-section {
+    background: var(--cream-dark);
+    padding: 80px;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--green-light);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic;
+    color: var(--text-dark);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    line-height: 1.5;
+  }
+
+  .quote-author {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    font-weight: 300;
+  }
+
+  /* EMAIL SECTION */
+  .email-section {
+    background: var(--green-mid);
+    padding: 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .email-section::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    top: -200px; left: -100px;
+  }
+
+  .email-section h2 { color: var(--cream); margin-bottom: 12px; }
+  .email-section p {
+    color: rgba(245,240,232,0.65);
+    font-size: 1rem;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .email-form {
+    display: flex;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .email-input {
+    flex: 1;
+    min-width: 240px;
+    padding: 14px 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: var(--cream);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-input::placeholder { color: rgba(245,240,232,0.4); }
+  .email-input:focus { border-color: rgba(255,255,255,0.5); }
+
+  .email-note {
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.4);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-deep);
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .footer-brand span { color: var(--green-light); }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+
+  .footer-links a {
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 80px 32px 60px; }
+    .problem, .pricing { padding: 60px 32px; }
+    .problem { grid-template-columns: 1fr; gap: 40px; }
+    .features { padding: 60px 32px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .quote-section, .email-section { padding: 60px 32px; }
+    footer { flex-direction: column; gap: 20px; padding: 40px 32px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shapes">
+    <div class="leaf-1"></div>
+    <div class="leaf-2"></div>
+    <div class="leaf-3"></div>
+  </div>
+
+  <div class="hero-left">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      Notion Template für Gartenbauer
+    </div>
+    <h1>Nie wieder einen Stammkunden <em>vergessen.</em></h1>
+    <p class="hero-sub">Das erste CRM das speziell für Garten- und Landschaftsbauer gebaut wurde. Kein Abo, kein Login – läuft direkt in Notion, auch auf dem Handy.</p>
+    <div class="cta-group">
+      <a href="#email" class="btn-primary">
+        ↓ Kostenlos herunterladen
+      </a>
+      <a href="#features" class="btn-secondary">
+        Was ist drin?
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="crm-mock">
+      <div class="mock-header">
+        <div class="mock-icon">🌿</div>
+        <div>
+          <div class="mock-title">Gartenbau CRM</div>
+          <div class="mock-subtitle">Heute, 18. Mai 2026</div>
+        </div>
+      </div>
+
+      <div class="mock-today">
+        <div class="mock-today-label">🔥 Jetzt anrufen (3)</div>
+        <div class="mock-row">
+          <div class="mock-avatar" style="background:rgba(74,140,63,0.2);color:#7dbf6e">M</div>
+          <div class="mock-name">Familie Müller</div>
+          <div class="mock-tag tag-spring">Frühjahr</div>
+        </div>
+        <div class="mock-row">
+          <div class="mock-avatar" style="background:rgba(201,168,76,0.2);color:#c9a84c">W</div>
+          <div class="mock-name">Weingut Schmitt</div>
+          <div class="mock-tag tag-urgent">Angebot offen</div>
+        </div>
+        <div class="mock-row">
+          <div class="mock-avatar" style="background:rgba(100,140,200,0.2);color:#90b4e8">H</div>
+          <div class="mock-name">HV Rhein GmbH</div>
+          <div class="mock-tag tag-winter">Wartung fällig</div>
+        </div>
+      </div>
+
+      <div class="mock-stats">
+        <div class="mock-stat">
+          <span class="mock-stat-num">12</span>
+          <span class="mock-stat-label">Kunden</span>
+        </div>
+        <div class="mock-stat">
+          <span class="mock-stat-num">4</span>
+          <span class="mock-stat-label">Offen</span>
+        </div>
+        <div class="mock-stat">
+          <span class="mock-stat-num">€2.4k</span>
+          <span class="mock-stat-label">Pipeline</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="reveal">
+    <div class="section-label">Das Problem</div>
+    <h2>Du verlierst jeden Herbst Aufträge, <em>ohne es zu merken.</em></h2>
+    <p class="problem-text">
+      Familie Müller wollte eigentlich wieder dieses Frühjahr angerufen werden. Aber zwischen laufenden Aufträgen, Material und Mitarbeitern ist das untergegangen. <strong>Am Ende hat sie jemand anderen angerufen.</strong>
+      <br><br>
+      Das passiert nicht weil du schlechte Arbeit machst – sondern weil du kein System hast das dich daran erinnert.
+    </p>
+  </div>
+  <div class="loss-cards reveal">
+    <div class="loss-card">
+      <div class="loss-icon">📞</div>
+      <div>
+        <div class="loss-title">Vergessene Rückrufe</div>
+        <div class="loss-desc">Interessenten die nie ein Angebot bekommen haben, weil der Zettel verloren ging.</div>
+      </div>
+    </div>
+    <div class="loss-card">
+      <div class="loss-icon">🗓️</div>
+      <div>
+        <div class="loss-title">Saisonale Chancen verpasst</div>
+        <div class="loss-desc">Stammkunden die jedes Jahr zur gleichen Zeit Bedarf haben – aber nicht angerufen werden.</div>
+      </div>
+    </div>
+    <div class="loss-card">
+      <div class="loss-icon">📍</div>
+      <div>
+        <div class="loss-title">Nachbarn nicht angesprochen</div>
+        <div class="loss-desc">Während du bei Müller arbeitest, fahren 10 potenzielle Neukunden in der gleichen Straße vorbei.</div>
+      </div>
+    </div>
+    <div class="loss-card">
+      <div class="loss-icon">⭐</div>
+      <div>
+        <div class="loss-title">Zu wenig Google-Bewertungen</div>
+        <div class="loss-desc">Neue Kunden googeln dich. Ohne Bewertungen rufen sie den Konkurrenten an.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-header reveal">
+    <div class="section-label">Was drin ist</div>
+    <h2 style="color:var(--cream)">7 Module. <em style="color:var(--green-light)">Ein System.</em></h2>
+    <p>Alles was ein Gartenbaubetrieb braucht – nichts was er nicht braucht.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-num">01</div>
+      <div class="feature-title">Kundendatenbank</div>
+      <div class="feature-desc">Alle Kunden mit Objektgröße, Gartentyp, Fotos und nächster Saisonfälligkeit auf einen Blick.</div>
+      <span class="feature-highlight">Kundenverwaltung</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-num">02</div>
+      <div class="feature-title">Auftrags-Pipeline</div>
+      <div class="feature-desc">Von der Anfrage bis zur Rechnung als Kanban-Board. Siehst du sofort was wo hängt.</div>
+      <span class="feature-highlight">7 Status-Stufen</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-num">03</div>
+      <div class="feature-title">Saisonplaner</div>
+      <div class="feature-desc">Die "Jetzt anrufen"-Ansicht zeigt täglich welche Stammkunden saisonal fällig sind.</div>
+      <span class="feature-highlight">Herzstück des CRM</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-num">04</div>
+      <div class="feature-title">Wiedervorlagen</div>
+      <div class="feature-desc">Kein Rückruf, kein Angebot, keine Aufgabe geht mehr unter.</div>
+      <span class="feature-highlight">Tagesfilter</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-num">05</div>
+      <div class="feature-title">Empfehlungs-Tracker</div>
+      <div class="feature-desc">Welche Stammkunden bringen dir neue Aufträge? Belohne die richtigen.</div>
+      <span class="feature-highlight">Pro-Version</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-num">06</div>
+      <div class="feature-title">Nachbarschafts-Modul</div>
+      <div class="feature-desc">Während du bei Müller arbeitest: notiere welche Nachbarn du angesprochen hast.</div>
+      <span class="feature-highlight">Pro-Version</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section reveal">
+  <span class="quote-mark">"</span>
+  <p class="quote-text">Ich hab letzte Woche direkt 2 vergessene Stammkunden angerufen und einen Auftrag gewonnen. Das Template hat sich in der ersten Stunde bezahlt gemacht.</p>
+  <p class="quote-author">— Thomas K., Garten- und Landschaftsbau, Rheingau</p>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header reveal">
+    <div class="section-label">Preise</div>
+    <h2>Einmal kaufen. <em>Für immer nutzen.</em></h2>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-name">Starter</div>
+      <div class="price-amount">0€</div>
+      <div class="price-period">Kostenlos, für immer</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Kundendatenbank</li>
+        <li><span class="check">✓</span> Auftrags-Pipeline</li>
+        <li><span class="check">✓</span> Saisonplaner</li>
+        <li><span class="check">✓</span> Wiedervorlagen</li>
+      </ul>
+      <a href="#email" class="btn-price btn-price-outline">Kostenlos holen</a>
+    </div>
+
+    <div class="price-card featured reveal">
+      <div class="featured-badge">Empfohlen</div>
+      <div class="price-name">Pro</div>
+      <div class="price-amount" style="color:var(--cream)">59€</div>
+      <div class="price-period">Einmalig, kein Abo</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Alles aus Starter</li>
+        <li><span class="check">✓</span> Empfehlungs-Tracker</li>
+        <li><span class="check">✓</span> Nachbarschafts-Modul</li>
+        <li><span class="check">✓</span> Google-Bewertungs-Tracker</li>
+        <li><span class="check">✓</span> WhatsApp-Vorlagen (8 Stück)</li>
+      </ul>
+      <a href="#email" class="btn-price btn-price-dark">Pro kaufen</a>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-name">Setup-Service</div>
+      <div class="price-amount">199€</div>
+      <div class="price-period">Einmalig inkl. Pro</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Pro-Version inklusive</li>
+        <li><span class="check">✓</span> 1:1 Zoom-Setup (1,5h)</li>
+        <li><span class="check">✓</span> Deine Kunden werden eingetragen</li>
+        <li><span class="check">✓</span> 2 Wochen E-Mail-Support</li>
+      </ul>
+      <a href="#email" class="btn-price btn-price-outline">Setup buchen</a>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL CTA -->
+<section class="email-section" id="email">
+  <h2>Starter-Version kostenlos holen.</h2>
+  <p>Keine Werbung. Kein Abo. Nur das Template.</p>
+  <div class="email-form">
+    <input type="email" class="email-input" placeholder="deine@email.de">
+    <button class="btn-primary" onclick="handleSubmit()">Jetzt herunterladen →</button>
+  </div>
+  <p class="email-note">Mit der Eingabe deiner E-Mail stimmst du zu, dass wir dir das Template und gelegentliche Updates zusenden.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Gartenbau<span>CRM</span></div>
+  <div class="footer-links">
+    <a href="#">Datenschutz</a>
+    <a href="#">Impressum</a>
+    <a href="mailto:hallo@gartenbaucrm.de">Kontakt</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Email submit
+  function handleSubmit() {
+    const input = document.querySelector('.email-input');
+    if (!input.value || !input.value.includes('@')) {
+      input.style.borderColor = '#e55';
+      setTimeout(() => input.style.borderColor = '', 1500);
+      return;
+    }
+    input.parentElement.innerHTML = '<p style="color:#7dbf6e;font-size:1.1rem;font-family:\'Playfair Display\',serif;font-style:italic">✓ Schau in dein Postfach – das Template ist unterwegs.</p>';
+  }
+</script>
+
+</body>
+</html>
